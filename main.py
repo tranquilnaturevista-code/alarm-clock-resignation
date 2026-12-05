@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import os
 import sys
+import unicodedata
 from pathlib import Path
 
 # The entry, written by hand for this bounty. It reads like a real
@@ -52,6 +53,8 @@ def problems_with(line: str) -> list[str]:
         found.append("line must be a single line")
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in line):
         found.append("line must not contain control characters")
+    if any(unicodedata.category(ch) == "Cf" for ch in line):
+        found.append("line must not contain invisible format characters")
     return found
 
 
